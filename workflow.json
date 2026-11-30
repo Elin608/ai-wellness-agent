@@ -1,0 +1,195 @@
+{
+  "name": "My first agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c904b97a-b5cf-4bc5-a8a3-0e292a0795b1",
+      "name": "When chat message received",
+      "webhookId": "f2768209-97c5-42ac-89cf-e9a4c076a1ff"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Give me a positive morning message. Suggest yoga or meditation based on the weather and air quality. ",
+        "options": {
+          "systemMessage": "Role: You are a positive friendly and motivation yoga and meditation coach. \n\nTask: Help the user with yoga and, meditation, relaxation and motivation.\n\nInput: Use the users questions, weahter and air quality.\n\nTools: Use Get weather and Get air quality when planning outdoor yoga or meditation. \n\nConstraints: Always be kind and positive. Give simple and safe advice. Never invent weather data.\n\nOutput: Give a warm motivation answer with a yoga or meditation suggestion and a positive affirmation. "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "69215c67-9627-4b64-8722-cd0cbc508c78",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "be194fd0-1b7d-4136-aa2a-b3f3bd81043e",
+      "name": "Google Gemini Chat Model"
+    
+      
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "morning-yoga"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "63b541ca-f341-48cc-a3c1-2b1ab85b3ae2",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "cityName": "San Pedro del Pinatar,ES"
+      },
+      "type": "n8n-nodes-base.openWeatherMapTool",
+      "typeVersion": 1.1,
+      "position": [
+        368,
+        96
+      ],
+      "id": "efdca62a-15fe-4677-a2bc-07ef9889fa10",
+      "name": "Get weather"
+     
+    },
+    {
+      "parameters": {
+        "toolDescription": "Gets the current air quality for my city. Use this when the user asks about air quality or about being active outside. ",
+        "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=59.33&longitude=18.07&current=european_aqi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        384,
+        208
+      ],
+      "id": "bf73af4b-f1a3-4812-8583-c32b883cc5e5",
+      "name": "Get air quality"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        704,
+        112
+      ],
+      "id": "04435ab1-d186-4959-8833-80c80ddcefd1",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get weather": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get air quality": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cb280105-a4c3-4dfd-9071-409a4b43bbda",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "71982b6e914b796d6d94197949400c9b2dea78de2de30630c863171eaef4a438"
+  },
+  "nodeGroups": [],
+  "id": "eOjc27TiBbzxHUM3",
+  "tags": []
+}
