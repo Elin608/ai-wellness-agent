@@ -78,7 +78,7 @@
     {
       "parameters": {
         "toolDescription": "Gets the current air quality for my city. Use this when the user asks about air quality or about being active outside. ",
-        "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=59.33&longitude=18.07&current=european_aqi",
+        "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=37.84&longitude=-0.79&current=european_aqi",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequestTool",
